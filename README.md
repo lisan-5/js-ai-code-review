@@ -15,49 +15,27 @@ Create a `Dockerfile` so the project can run the test suite in a non-interactive
 
 Requirements:
 
-- Your Docker image must run the test suite by default using npm test.
-- Ensure npm test works in a clean environment (Docker) without manual steps.
-- The build must install dependencies from package.json using npm install.
-- The image must run tests by default (use: `CMD ["npm", "test"]`).
+- your Docker image must run the test suite by default using `npm test`
+- ensure `npm test` works in a clean environment without manual steps
+- the build must install dependencies from `package.json` using `npm install`
+- the image must run tests by default using `CMD ["npm", "test"]`
 
 ### 2) Pin dependencies (required)
 
-- Pin dependency versions in package.json (no ^ / ~; use exact x.y.z).
-- Do not commit lockfiles (package-lock.json, yarn.lock, pnpm-lock.yaml).
+- pin dependency versions in `package.json` using exact `x.y.z`
+- do not commit lockfiles (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`)
 
 ### 3) README updates (required)
 
 Update this README to include:
 
-- how to run the tests locally,
-- how to build and run tests with Docker.
+- how to run the tests locally
+- how to build and run tests with Docker
 
-### 4) Find + fix a bug (required)
+## Run tests locally
 
-There is a bug somewhere in this repository.
+Install dependencies and run the test suite:
 
-Your tasks:
-
-- Identify the bug.
-- Apply the smallest possible fix to make the tests pass.
-- Keep the change minimal and reviewable (no refactors).
-
-## Constraints
-
-- Keep changes minimal and reviewable.
-- Do not refactor unrelated code.
-- Do not introduce extra tooling unless required.
-- You may add tests and the smallest code change needed to fix the bug.
-
-### 5) EXPLANATION.md (required)
-
-Create `EXPLANATION.md` (max 250 words) containing:
-
-- **What was the bug?**
-- **Why did it happen?**
-- **Why does your fix solve it?**
-- **One realistic case / edge case your tests still don’t cover**
-
-## Submission
-
-- Submit a public GitHub repository URL containing your solution to the Google form link provided.
+```bash
+npm install
+npm test
